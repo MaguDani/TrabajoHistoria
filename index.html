@@ -1,0 +1,1425 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>María Bernaldo de Quirós (1898–1983) | 8M</title>
+
+  <style>
+    :root{
+      --text: rgba(245,247,255,.92);
+      --muted: rgba(245,247,255,.70);
+      --neon:#b100ff;
+      --neon2:#ff4dff;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 20px;
+    }
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      color: var(--text);
+      overflow-x:hidden;
+      background: url("cielo.jpg") center/cover fixed no-repeat;
+    }
+    body::before{
+      content:"";
+      position: fixed;
+      inset:0;
+      z-index:-4;
+      background:
+        radial-gradient(1200px 700px at 20% 10%, rgba(177,0,255,.18), transparent 55%),
+        radial-gradient(900px 600px at 80% 30%, rgba(255,77,255,.12), transparent 60%),
+        linear-gradient(180deg, rgba(5,8,18,.55), rgba(5,8,18,.70));
+      pointer-events:none;
+    }
+
+    .sky{ position: fixed; inset: 0; z-index: -3; overflow:hidden; }
+    .stars{
+      position:absolute; inset:0;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,.18) 50%, transparent 52%),
+        radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,.14) 50%, transparent 52%),
+        radial-gradient(1px 1px at 55% 30%, rgba(255,255,255,.10) 50%, transparent 52%),
+        radial-gradient(1px 1px at 75% 70%, rgba(255,255,255,.12) 50%, transparent 52%),
+        radial-gradient(1px 1px at 90% 40%, rgba(255,255,255,.10) 50%, transparent 52%);
+      opacity:.20;
+      filter: blur(.2px);
+      animation: twinkle 6s ease-in-out infinite;
+    }
+    @keyframes twinkle{ 0%,100%{ opacity:.16; } 50%{ opacity:.26; } }
+
+    .planes{ position:absolute; inset:0; z-index:-2; pointer-events:none; }
+    .plane{
+      position:absolute;
+      left: 120%;
+      width: clamp(70px, 10vw, 140px);
+      opacity:.85;
+      filter:
+        drop-shadow(0 0 10px rgba(177,0,255,.25))
+        drop-shadow(0 0 24px rgba(177,0,255,.12));
+      transform: translate3d(0,0,0);
+    }
+    .plane img{ width:100%; height:auto; display:block; }
+
+    .p1{ top: 10%; animation: flyRTL 18s linear infinite; }
+    .p2{ top: 22%; animation: flyRTL 26s linear infinite; opacity:.60; transform: scale(.85); }
+    .p3{ top: 35%; animation: flyRTL 22s linear infinite; opacity:.78; transform: scale(1.05); }
+    .p4{ top: 55%; animation: flyRTL 30s linear infinite; opacity:.55; transform: scale(.75); }
+    .p5{ top: 72%; animation: flyRTL 20s linear infinite; opacity:.70; transform: scale(.90); }
+    @keyframes flyRTL{
+      0%   { left: 120%; transform: translateY(0px) rotate(1deg); }
+      20%  { transform: translateY(-6px) rotate(0deg); }
+      40%  { transform: translateY(4px) rotate(-1deg); }
+      60%  { transform: translateY(-5px) rotate(0deg); }
+      80%  { transform: translateY(3px) rotate(1deg); }
+      100% { left: -25%; transform: translateY(0px) rotate(0deg); }
+    }
+    .p2{ animation-delay:-8s; }
+    .p3{ animation-delay:-14s; }
+    .p4{ animation-delay:-3s; }
+    .p5{ animation-delay:-11s; }
+
+    header{
+      position: sticky;
+      top:0;
+      z-index:10;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(6,10,22,.75), rgba(6,10,22,.35));
+      border-bottom: 1px solid rgba(177,0,255,.20);
+    }
+    .topbar{
+      width:min(1100px, calc(100% - 40px));
+      margin:0 auto;
+      padding:14px 0;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+    }
+    .brand strong{
+      display:block;
+      font-size:14px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color: rgba(245,247,255,.85);
+      line-height:1.1;
+    }
+    .brand span{ display:block; font-size:12px; color: var(--muted); margin-top:2px; }
+
+    .navbtns{ display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
+
+    .btn{
+      appearance:none;
+      border:none;
+      cursor:pointer;
+      color: rgba(245,247,255,.90);
+      font-size:13px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(177,0,255,.28);
+      background: rgba(10,16,34,.35);
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      border-color: rgba(177,0,255,.55);
+      box-shadow: 0 0 18px rgba(177,0,255,.20);
+    }
+    .btn.primary{
+      background: rgba(177,0,255,.18);
+      border-color: rgba(177,0,255,.45);
+      box-shadow: 0 0 26px rgba(177,0,255,.16);
+    }
+
+    main{
+      width:min(1100px, calc(100% - 40px));
+      margin:0 auto;
+      padding: 26px 0 70px;
+    }
+    .page{ display:none; animation: fadeIn .22s ease; }
+    .page.active{ display:block; }
+    @keyframes fadeIn{ from{ opacity:0; transform: translateY(6px); } to{ opacity:1; transform: translateY(0); } }
+
+    .panel{
+      padding: 26px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(12,18,44,.72), rgba(10,16,34,.35));
+      border: 1px solid rgba(177,0,255,.28);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow:hidden;
+    }
+    .panel::after{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(520px 220px at 18% 20%, rgba(177,0,255,.24), transparent 55%),
+                  radial-gradient(420px 240px at 85% 40%, rgba(255,77,255,.14), transparent 60%);
+      filter: blur(18px);
+      opacity:.65;
+      pointer-events:none;
+    }
+    .panel > *{ position:relative; z-index:1; }
+
+    h1{
+      margin:0;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height:1.05;
+      letter-spacing:-.02em;
+      text-shadow: 0 0 22px rgba(177,0,255,.22);
+    }
+    .subtitle{
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+      max-width: 80ch;
+    }
+
+    .tribute{
+      margin-top: 14px;
+      padding: 16px 16px 14px;
+      border-radius: 18px;
+      background: rgba(6,10,22,.45);
+      border: 1px solid rgba(177,0,255,.28);
+      box-shadow: 0 12px 34px rgba(0,0,0,.22);
+      color: rgba(245,247,255,.90);
+      line-height: 1.75;
+      font-size: 15px;
+      font-family: ui-serif, Georgia, "Times New Roman", serif;
+      position:relative;
+      overflow:hidden;
+    }
+    .tribute::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(520px 220px at 14% 20%, rgba(255,77,255,.18), transparent 60%);
+      filter: blur(18px);
+      opacity:.6;
+      pointer-events:none;
+    }
+    .tribute > *{ position:relative; z-index:1; }
+
+    .section{
+      margin-top: 18px;
+      padding: 22px;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(12,18,44,.60), rgba(10,16,34,.28));
+      border: 1px solid rgba(177,0,255,.22);
+      box-shadow: 0 10px 40px rgba(0,0,0,.35);
+      position: relative;
+      overflow:hidden;
+    }
+    .section::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(450px 180px at 15% 10%, rgba(177,0,255,.18), transparent 55%);
+      filter: blur(18px);
+      opacity:.55;
+      pointer-events:none;
+    }
+    .section > *{ position:relative; z-index:1; }
+
+    .section h2{
+      margin:0 0 8px;
+      font-size: 20px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .bar{
+      width: 12px; height: 12px;
+      border-radius: 4px;
+      background: rgba(177,0,255,.75);
+      box-shadow: 0 0 18px rgba(177,0,255,.35);
+    }
+
+    .cards{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .card{
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(8,12,28,.40);
+      border: 1px solid rgba(177,0,255,.25);
+      box-shadow: 0 12px 34px rgba(0,0,0,.25);
+      position: relative;
+      overflow:hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(360px 160px at 20% 20%, rgba(177,0,255,.18), transparent 55%);
+      filter: blur(18px);
+      opacity:.6;
+      pointer-events:none;
+    }
+    .card > *{ position:relative; z-index:1; }
+    .card h3{ margin:0 0 6px; font-size: 18px; }
+    .card p{ margin:0 0 14px; color: var(--muted); line-height:1.6; font-size: 14px; }
+    .card .btn{ width:100%; display:inline-flex; justify-content:center; }
+
+    .bio-sections{ display:grid; grid-template-columns: 1fr; gap:14px; margin-top: 10px; }
+    .bio-block{
+      border-radius: 18px;
+      background: rgba(8,12,28,.38);
+      border: 1px solid rgba(177,0,255,.22);
+      box-shadow: 0 12px 34px rgba(0,0,0,.22);
+      overflow:hidden;
+      position:relative;
+    }
+    .bio-block::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(520px 220px at 14% 20%, rgba(177,0,255,.16), transparent 55%);
+      filter: blur(18px);
+      opacity:.6;
+      pointer-events:none;
+    }
+    .bio-block > *{ position:relative; z-index:1; }
+
+    .bio-header{
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid rgba(177,0,255,.18);
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .bio-header h3{ margin:0; font-size: 16px; }
+    .bio-body{
+      padding: 14px 16px 16px;
+      color: rgba(245,247,255,.84);
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    .mini-gallery-1{ margin-top: 12px; display:grid; grid-template-columns: 1fr; gap: 12px; }
+    .mini-gallery-2{ margin-top: 12px; display:grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+    figure{
+      margin:0;
+      border-radius: 18px;
+      overflow:hidden;
+      border: 1px solid rgba(177,0,255,.30);
+      background: rgba(6,10,22,.55);
+      box-shadow: 0 12px 34px rgba(0,0,0,.30);
+    }
+    figure img{
+      width:100%;
+      height: 420px;
+      object-fit: contain;
+      object-position: center;
+      display:block;
+      filter: contrast(1.05) brightness(1.02);
+    }
+    figcaption{
+      padding: 12px 12px 14px;
+      font-size: 12px;
+      color: rgba(245,247,255,.75);
+      background: linear-gradient(180deg, rgba(10,16,34,.10), rgba(10,16,34,.60));
+      border-top: 1px solid rgba(177,0,255,.20);
+    }
+
+    .timeline{ margin-top: 10px; display:grid; gap: 12px; }
+    .titem{
+      border-radius: 16px;
+      background: rgba(6,10,22,.48);
+      border: 1px solid rgba(177,0,255,.22);
+      padding: 12px 14px;
+      position:relative;
+      overflow:hidden;
+    }
+    .titem::before{
+      content:"";
+      position:absolute;
+      left:-30px; top:0; bottom:0;
+      width: 80px;
+      background: radial-gradient(40px 200px at 60px 50%, rgba(177,0,255,.26), transparent 70%);
+      filter: blur(2px);
+      opacity:.8;
+      pointer-events:none;
+    }
+    .tyear{
+      display:inline-block;
+      font-weight: 800;
+      letter-spacing: .06em;
+      color: rgba(245,247,255,.95);
+      background: rgba(177,0,255,.18);
+      border: 1px solid rgba(177,0,255,.35);
+      padding: 6px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      box-shadow: 0 0 18px rgba(177,0,255,.12);
+    }
+    .ttext{ margin:0; color: rgba(245,247,255,.82); line-height: 1.65; font-size: 14px; }
+
+    .backrow{ margin-top: 12px; display:flex; gap:10px; flex-wrap: wrap; }
+
+    footer{
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: var(--radius);
+      background: rgba(6,10,22,.55);
+      border: 1px solid rgba(177,0,255,.18);
+      color: rgba(245,247,255,.80);
+      font-size: 13px;
+    }
+
+    /* ===== MINI JUEGO ===== */
+    .game-wrap{ margin-top: 12px; position: relative; }
+    #game{
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+      border: 1px solid rgba(177,0,255,.30);
+      background: linear-gradient(180deg, rgba(10,18,40,.30), rgba(8,12,28,.55));
+      box-shadow: 0 14px 36px rgba(0,0,0,.35);
+      display:block;
+      touch-action: none;
+    }
+    .hud{
+      position:absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      width: 190px;
+      padding: 10px 10px 9px;
+      border-radius: 14px;
+      background: rgba(6,10,22,.55);
+      border: 1px solid rgba(177,0,255,.28);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 12px 26px rgba(0,0,0,.28);
+    }
+    .hud-title{
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(245,247,255,.80);
+      margin-bottom: 6px;
+    }
+    .hp-outer{
+      height: 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(177,0,255,.30);
+      background: rgba(255,255,255,.06);
+      overflow:hidden;
+    }
+    .hp-inner{
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255,77,255,.95), rgba(177,0,255,.95));
+      box-shadow: 0 0 18px rgba(177,0,255,.18);
+      transition: width .12s linear;
+    }
+    .hud-small{
+      margin-top: 8px;
+      font-size: 12px;
+      color: rgba(245,247,255,.80);
+      line-height: 1.35;
+    }
+    .game-actions{ margin-top: 12px; display:flex; gap: 10px; flex-wrap:wrap; }
+
+    /* ===== QUIZ ===== */
+    .quiz-grid{
+      margin-top: 14px;
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 14px;
+      align-items:start;
+    }
+    .quiz{
+      border-radius: 18px;
+      background: rgba(8,12,28,.38);
+      border: 1px solid rgba(177,0,255,.22);
+      box-shadow: 0 12px 34px rgba(0,0,0,.22);
+      overflow:hidden;
+      position:relative;
+    }
+    .quiz::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(520px 220px at 14% 20%, rgba(177,0,255,.16), transparent 55%);
+      filter: blur(18px);
+      opacity:.6;
+      pointer-events:none;
+    }
+    .quiz > *{ position:relative; z-index:1; }
+    .quiz-head{
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid rgba(177,0,255,.18);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      flex-wrap:wrap;
+    }
+    .quiz-title{ display:flex; align-items:center; gap:10px; margin:0; font-size: 16px; }
+    .quiz-meta{
+      font-size: 12px;
+      color: rgba(245,247,255,.75);
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .chip{
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(177,0,255,.26);
+      background: rgba(6,10,22,.35);
+    }
+    .quiz-body{ padding: 14px 16px 16px; }
+    .qtext{ margin:0 0 10px; font-size: 15px; line-height: 1.6; color: rgba(245,247,255,.88); }
+    .options{ display:grid; gap: 10px; margin-top: 10px; }
+    .opt{
+      width:100%;
+      text-align:left;
+      border-radius: 14px;
+      padding: 12px 12px;
+      border: 1px solid rgba(177,0,255,.22);
+      background: rgba(6,10,22,.40);
+      color: rgba(245,247,255,.90);
+      cursor:pointer;
+      transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+    .opt:hover{
+      transform: translateY(-1px);
+      border-color: rgba(177,0,255,.50);
+      box-shadow: 0 0 18px rgba(177,0,255,.15);
+    }
+    .opt[disabled]{ cursor:not-allowed; opacity:.92; }
+    .opt.correct{
+      border-color: rgba(50,255,170,.80);
+      background: rgba(50,255,170,.14);
+      box-shadow: 0 0 18px rgba(50,255,170,.18);
+    }
+    .opt.wrong{
+      border-color: rgba(255,80,120,.85);
+      background: rgba(255,80,120,.12);
+      box-shadow: 0 0 18px rgba(255,80,120,.12);
+    }
+    .quiz-actions{ margin-top: 12px; display:flex; gap: 10px; flex-wrap:wrap; align-items:center; }
+    .quiz-note{ margin-top: 10px; color: rgba(245,247,255,.75); font-size: 13px; line-height: 1.55; }
+    .quiz-side{
+      border-radius: 18px;
+      background: rgba(6,10,22,.45);
+      border: 1px solid rgba(177,0,255,.22);
+      box-shadow: 0 12px 34px rgba(0,0,0,.22);
+      padding: 14px 14px 12px;
+    }
+    .side-title{
+      margin:0 0 8px;
+      font-size: 14px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color: rgba(245,247,255,.82);
+    }
+    .side-line{ margin: 8px 0; color: rgba(245,247,255,.78); font-size: 13px; line-height: 1.45; }
+    .grade{
+      margin-top: 10px;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(177,0,255,.24);
+      background: rgba(10,16,34,.30);
+    }
+    .grade strong{ color: rgba(245,247,255,.95); }
+
+    @media (max-width: 980px){
+      .cards{ grid-template-columns: 1fr; }
+      .mini-gallery-2{ grid-template-columns: 1fr; }
+      figure img{ height: 520px; }
+      .quiz-grid{ grid-template-columns: 1fr; }
+      .hud{ width: 170px; }
+    }
+    @media (prefers-reduced-motion: reduce){
+      .plane, .stars{ animation:none !important; }
+      .btn{ transition:none; }
+      .page{ animation:none; }
+      .hp-inner{ transition:none; }
+      .opt{ transition:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="planes">
+      <div class="plane p1" aria-hidden="true"><img src="avioneta_sin_fondo_v2.png" alt=""></div>
+      <div class="plane p2" aria-hidden="true"><img src="avioneta_sin_fondo_v2.png" alt=""></div>
+      <div class="plane p3" aria-hidden="true"><img src="avioneta_sin_fondo_v2.png" alt=""></div>
+      <div class="plane p4" aria-hidden="true"><img src="avioneta_sin_fondo_v2.png" alt=""></div>
+      <div class="plane p5" aria-hidden="true"><img src="avioneta_sin_fondo_v2.png" alt=""></div>
+    </div>
+  </div>
+
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <strong>8M · Trabajo de Historia</strong>
+        <span>María Bernaldo de Quirós · Pionera de la aviación</span>
+      </div>
+
+      <div class="navbtns">
+        <button class="btn" data-go="home">Inicio</button>
+        <button class="btn" data-go="bio">Biografía</button>
+        <button class="btn" data-go="contexto">Contexto</button>
+        <button class="btn" data-go="impacto">Aportación</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section class="page active" id="page-home">
+      <div class="panel">
+        <h1>María Bernaldo de Quirós <span style="color: rgba(177,0,255,.95)">(1898–1983)</span></h1>
+        <p class="subtitle">
+          Primera mujer española en obtener el <strong>título oficial de piloto de avión</strong>.
+        </p>
+
+        <div class="tribute">
+          En el marco del Día Internacional de la Mujer, la figura de María de la Salud Bernaldo de Quirós y Bustillo representa a todas aquellas mujeres que, en una época marcada por límites sociales invisibles pero firmes, decidieron no aceptar el papel que se les había asignado. Más allá de su logro personal, su historia simboliza el valor silencioso de quienes abrieron caminos cuando no había garantías, reconocimiento ni igualdad real; mujeres que transformaron la mentalidad de su tiempo no con discursos, sino con hechos. Recordarla hoy es también rendir homenaje a todas las que estudiaron, trabajaron, soñaron y resistieron en contextos que intentaban reducir sus posibilidades. El 8M no solo celebra derechos conquistados, sino que honra a quienes, como María, ampliaron el horizonte de lo posible para las generaciones futuras y demostraron que el talento y la determinación nunca tuvieron género.
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <h3>Biografía</h3>
+            <p>Su vida, los momentos clave y cómo llegó a convertirse en la primera mujer piloto con título oficial en España.</p>
+            <button class="btn primary" data-go="bio">Entrar a Biografía</button>
+          </article>
+
+          <article class="card">
+            <h3>Contexto histórico</h3>
+            <p>España entre 1898 y 1936: crisis, modernización, avances y retrocesos en los derechos de las mujeres.</p>
+            <button class="btn primary" data-go="contexto">Entrar a Contexto</button>
+          </article>
+
+          <article class="card">
+            <h3>Aportación histórica</h3>
+            <p>Su impacto histórico, social y cultural: por qué su figura abrió camino y por qué se recupera hoy su legado.</p>
+            <button class="btn primary" data-go="impacto">Entrar a Aportación</button>
+          </article>
+        </div>
+      </div>
+
+      <!-- MINI JUEGO + QUIZ -->
+      <section class="section" style="margin-top:16px;">
+        <h2><span class="bar"></span> Mini-juego: Ayuda a Maria Bernaldo a pilotar.</h2>
+        <p class="subtitle" style="margin-top:6px;">
+          Controles:
+          <strong>W / ↑</strong> subir,
+          <strong>S / ↓</strong> bajar,
+          <strong>En móvil:</strong> mantén pulsada la pantalla para subir.
+        </p>
+
+        <div class="game-wrap">
+          <div class="hud">
+            <div class="hud-title">VIDA</div>
+            <div class="hp-outer">
+              <div class="hp-inner" id="hpFill"></div>
+            </div>
+            <div class="hud-small">
+              <div><span id="scoreTxt">Puntos: 0</span></div>
+              <div><span id="bestTxt">Récord: 0</span></div>
+            </div>
+          </div>
+
+          <canvas id="game" width="980" height="360" aria-label="Juego de avioneta"></canvas>
+
+          <div class="game-actions">
+            <button class="btn primary" id="btnStart">Jugar</button>
+            <button class="btn" id="btnRestart">Reiniciar</button>
+          </div>
+        </div>
+
+        <div class="quiz-grid">
+          <div class="quiz" id="quizBox">
+            <div class="quiz-head">
+              <h3 class="quiz-title"><span class="bar"></span> Tipo test</h3>
+              <div class="quiz-meta">
+                <span class="chip" id="qProgress">Pregunta 1/10</span>
+                <span class="chip" id="qScore">Aciertos: 0</span>
+              </div>
+            </div>
+
+            <div class="quiz-body">
+              <p class="qtext" id="qText">Cargando pregunta...</p>
+              <div class="options" id="qOptions"></div>
+
+              <div class="quiz-actions">
+                <button class="btn primary" id="qNext" disabled>Siguiente</button>
+                <button class="btn" id="qRestart">Reiniciar test</button>
+              </div>
+
+              <div class="quiz-note" id="qFeedback">
+                Las preguntas salen al azar de un banco grande. Al responder, se marcará en verde si aciertas y en rojo si fallas, mostrando la correcta.
+              </div>
+            </div>
+          </div>
+
+          <aside class="quiz-side">
+            <p class="side-title">Resultado</p>
+            <p class="side-line">Cuando termines, aquí verás tu nota final.</p>
+            <div class="grade" id="qFinal">
+              <div><strong>Nota:</strong> — / 10</div>
+              <div style="margin-top:6px; color: rgba(245,247,255,.78); font-size:12px;">Porcentaje: —%</div>
+            </div>
+            <p class="side-line" style="margin-top:10px;">
+              Consejo: si repites el test, te saldrán preguntas distintas al azar.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <footer>
+        <strong>Autores:</strong> Daniel Delgado Bellido y Esteban De la Paz · 2º Bach B
+      </footer>
+    </section>
+
+    <!-- BIO -->
+    <section class="page" id="page-bio">
+      <div class="section">
+        <h2><span class="bar"></span> Biografía</h2>
+
+        <div class="bio-sections">
+          <article class="bio-block">
+            <div class="bio-header"><span class="bar"></span><h3>Orígenes familiares y contexto social</h3></div>
+            <div class="bio-body">
+              <p>María de la Salud Bernaldo de Quirós y Bustillo nació el 26 de marzo de 1898 en Madrid, en una familia aristocrática perteneciente a la alta nobleza española. Su padre, Rafael Bernaldo de Quirós y Mier, ostentaba el título de marqués de los Altares, lo que situaba a la familia dentro de un entorno de privilegio económico y prestigio social. Su madre, Consolación Bustillo y Mendoza, también pertenecía a un linaje acomodado. Aunque nació en Madrid, la familia mantenía estrechos vínculos con Asturias y con Ciudad Rodrigo (Salamanca), territorios ligados a sus propiedades y a su tradición familiar.</p>
+              <p>Su infancia y juventud transcurrieron en una España todavía marcada por la Restauración borbónica, en una sociedad profundamente jerarquizada y tradicional. Las mujeres, incluso en clases altas, tenían un papel claramente definido: ser esposas y madres, mantener el honor familiar y participar en obras sociales o benéficas, pero sin aspiraciones profesionales públicas. María recibió una educación cuidada, con formación cultural e idiomas, algo habitual en la aristocracia, pero esa educación no estaba pensada para que desarrollara una carrera propia, sino para que encajara mejor en el ideal de mujer culta y refinada.</p>
+              <div class="mini-gallery-1">
+                <figure>
+                  <img src="m1.jpg" alt="María Bernaldo de Quirós (orígenes familiares)" />
+                  <figcaption>Orígenes familiares y contexto social.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="bio-block">
+            <div class="bio-header"><span class="bar"></span><h3>Matrimonios, pérdidas y transformación personal</h3></div>
+            <div class="bio-body">
+              <p>En 1917, con apenas 19 años, contrajo matrimonio con su primo Ramón Bernaldo de Quirós y Argüelles, III marqués de Argüelles. Este tipo de matrimonios entre familias aristocráticas eran frecuentes, ya que reforzaban alianzas sociales y patrimoniales. Sin embargo, su vida personal estuvo marcada por la tragedia desde muy temprano. Tuvo dos hijos, pero ambos murieron siendo muy pequeños, algo que supuso un golpe devastador en una época en la que la maternidad era considerada el principal propósito vital de una mujer.</p>
+              <p>A esta pérdida se sumó la muerte de su esposo a causa de la gripe española (1918–1920), una pandemia que arrasó Europa tras la Primera Guerra Mundial y que provocó millones de fallecimientos. María quedó viuda siendo muy joven, en un contexto en el que la viudedad femenina implicaba aislamiento social y una vida limitada a la discreción y al recogimiento.</p>
+              <p>En 1922 volvió a casarse con José Manuel Sánchez-Arjona y Velasco, político que más tarde sería alcalde de Ciudad Rodrigo. Durante este segundo matrimonio participó activamente en la vida social y benéfica de la ciudad. Colaboró en iniciativas culturales y solidarias, mostrando ya una personalidad activa y con interés por la vida pública, aunque todavía dentro de los márgenes aceptables para una mujer de su posición.</p>
+
+              <div class="mini-gallery-2">
+                <figure>
+                  <img src="m4.jpg" alt="Ramón Bernaldo de Quirós y Argüelles" />
+                  <figcaption>Primer marido: Ramón Bernaldo de Quirós y Argüelles.</figcaption>
+                </figure>
+                <figure>
+                  <img src="m5.jpg" alt="José Manuel Sánchez-Arjona y Velasco" />
+                  <figcaption>Segundo marido: José Manuel Sánchez-Arjona y Velasco.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="bio-block">
+            <div class="bio-header"><span class="bar"></span><h3>El descubrimiento de la aviación: una decisión revolucionaria</h3></div>
+            <div class="bio-body">
+              <p>El verdadero punto de inflexión en su vida llegó en 1928. Tras presenciar un aterrizaje forzoso de varios aviones, quedó profundamente impresionada por el mundo de la aviación. En aquel momento, volar era sinónimo de modernidad, progreso tecnológico y audacia. La aviación todavía estaba en sus primeras etapas y era considerada una actividad arriesgada, casi heroica, y absolutamente masculina.</p>
+              <p>Movida por la curiosidad y el deseo de superación, decidió ingresar en el Real Aeroclub de España, situado en el aeródromo de Getafe. Allí comenzó su formación como piloto bajo la instrucción de José Rodríguez Díaz de Lecea. Su decisión fue sorprendente para su entorno social: una mujer aristócrata, casada y madre, que quería pilotar aviones rompía completamente con el modelo femenino dominante.</p>
+              <p>El 7 de septiembre de 1928 realizó su primer vuelo en solitario en un De Havilland DH.60 Moth. Poco después, el 24 de noviembre de 1928, obtuvo oficialmente la licencia de piloto reconocida por la Federación Aeronáutica Internacional. Se convirtió así en la primera mujer española con título oficial de aviación.</p>
+
+              <div class="mini-gallery-2">
+                <figure>
+                  <img src="m2.jpg" alt="María Bernaldo de Quirós y la aviación (1)" />
+                  <figcaption>Descubrimiento de la aviación y formación.</figcaption>
+                </figure>
+                <figure>
+                  <img src="m3.jpg" alt="María Bernaldo de Quirós y la aviación (2)" />
+                  <figcaption>Una decisión revolucionaria: conquistar el cielo.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="bio-block">
+            <div class="bio-header"><span class="bar"></span><h3>Reconocimiento, discriminación y límites sociales</h3></div>
+            <div class="bio-body">
+              <p>Tras obtener su licencia, María realizó vuelos de exhibición y demostración por distintas ciudades españolas. Su figura generó gran expectación en la prensa, que la presentaba como una mujer moderna y valiente. Representaba una imagen novedosa de la mujer: independiente, capaz y presente en espacios hasta entonces reservados a los hombres.</p>
+              <p>Sin embargo, su trayectoria estuvo marcada por obstáculos y discriminación. En el Aero Club hubo rechazo a admitirla plenamente, y en determinadas competiciones o actos oficiales se le negaron premios o reconocimientos únicamente por ser mujer. Aunque demostraba la misma preparación que sus compañeros varones, su condición femenina limitaba su proyección profesional.</p>
+              <p>Esto refleja claramente las contradicciones de la época: España vivía un proceso de modernización, pero la mentalidad social seguía siendo profundamente conservadora en cuanto al papel femenino.</p>
+            </div>
+          </article>
+
+          <article class="bio-block">
+            <div class="bio-header"><span class="bar"></span><h3>Divorcio, Guerra Civil y retirada</h3></div>
+            <div class="bio-body">
+              <p>En 1932, tras la aprobación de la Ley del Divorcio durante la Segunda República, María fue una de las primeras mujeres en acogerse a esta nueva legislación. Este hecho demuestra su carácter independiente y su voluntad de tomar decisiones propias en un contexto todavía muy crítico hacia las mujeres divorciadas.</p>
+              <p>Al inicio de la Guerra Civil Española en 1936 realizó algunos vuelos, aunque posteriormente abandonó la aviación activa. El conflicto cambió radicalmente la estructura política y social del país, y muchas trayectorias personales quedaron truncadas. Con el paso del tiempo, su figura fue cayendo en el olvido, en parte porque la historia oficial tendió a invisibilizar a muchas mujeres pioneras.</p>
+            </div>
+          </article>
+
+          <article class="bio-block">
+            <div class="bio-header"><span class="bar"></span><h3>Últimos años y legado histórico</h3></div>
+            <div class="bio-body">
+              <p>María Bernaldo de Quirós falleció en Madrid el 26 de septiembre de 1983. Durante décadas su figura fue poco reconocida, pero hoy se la considera una pionera de la aviación española y un símbolo de la lucha silenciosa de muchas mujeres que desafiaron las normas sociales del primer tercio del siglo XX.</p>
+              <p>Su vida no solo representa un logro técnico (ser la primera mujer española piloto), sino también un ejemplo de ruptura con los roles tradicionales. En una sociedad que limitaba el horizonte femenino al hogar, ella eligió el cielo.</p>
+            </div>
+          </article>
+
+          <article class="bio-block">
+            <div class="bio-header"><span class="bar"></span><h3>Línea del tiempo</h3></div>
+            <div class="bio-body">
+              <div class="timeline">
+                <div class="titem"><div class="tyear">1898</div><p class="ttext">Nace en Madrid en una familia aristocrática, en una España marcada por crisis y sociedad tradicional.</p></div>
+                <div class="titem"><div class="tyear">1917</div><p class="ttext">Primer matrimonio con Ramón Bernaldo de Quirós y Argüelles.</p></div>
+                <div class="titem"><div class="tyear">1918–1920</div><p class="ttext">Gripe española (1918–1920): pierde a su esposo y a sus dos hijos en un periodo muy corto de tiempo.</p></div>
+                <div class="titem"><div class="tyear">1922</div><p class="ttext">Segundo matrimonio con José Manuel Sánchez-Arjona y Velasco; participa activamente en la vida social y benéfica de Ciudad Rodrigo.</p></div>
+                <div class="titem"><div class="tyear">7/09/1928</div><p class="ttext">Primer vuelo en solitario en un De Havilland DH.60 Moth.</p></div>
+                <div class="titem"><div class="tyear">24/11/1928</div><p class="ttext">Obtiene la licencia oficial reconocida por la Federación Aeronáutica Internacional: primera mujer española con título oficial de aviación.</p></div>
+                <div class="titem"><div class="tyear">1932</div><p class="ttext">Se acoge a la Ley del Divorcio durante la Segunda República.</p></div>
+                <div class="titem"><div class="tyear">1936</div><p class="ttext">Inicio de la Guerra Civil: realiza algunos vuelos y posteriormente abandona la aviación activa.</p></div>
+                <div class="titem"><div class="tyear">26/09/1983</div><p class="ttext">Fallece en Madrid; su figura se recupera con el tiempo como referencia pionera en la historia de la aviación española.</p></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="backrow">
+          <button class="btn" data-go="home">← Volver al inicio</button>
+          <button class="btn primary" data-go="contexto">Siguiente: Contexto →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTEXTO (SIN EDITAR) -->
+    <section class="page" id="page-contexto">
+      <div class="section">
+        <h2><span class="bar"></span> Contexto histórico</h2>
+
+        <div class="bio-sections">
+          <article class="bio-block">
+            <div class="bio-header"><span class="bar"></span><h3>España en 1898: crisis nacional y sociedad tradicional</h3></div>
+            <div class="bio-body">
+              <p>María nació en 1898, un año clave en la historia de España. Ese mismo año el país perdió sus últimas colonias tras la guerra contra Estados Unidos, en un episodio conocido como el “Desastre del 98”. Esta derrota provocó una profunda crisis política, moral y económica. España entró en un periodo de reflexión nacional, pero también de inestabilidad.</p>
+              <p>La sociedad española de comienzos del siglo XX era mayoritariamente rural, con altos índices de analfabetismo y una estructura social muy jerarquizada. La Iglesia tenía una enorme influencia en la educación y en la moral pública. En este contexto, el papel de la mujer estaba claramente delimitado: debía ser madre, esposa y encargarse del hogar. El ideal femenino era el de una mujer obediente, religiosa y discreta.</p>
+              <p>Aunque María pertenecía a la aristocracia —lo que le permitió acceder a una educación cuidada y a ciertos privilegios— eso no implicaba libertad profesional. Las mujeres de clase alta podían aprender idiomas, música o literatura, pero su formación estaba orientada al matrimonio, no a la independencia económica ni al desarrollo técnico.</p>
+              <p>Por eso, el simple hecho de que años después decidiera convertirse en piloto ya suponía un desafío enorme a la mentalidad de su tiempo.</p>
+              <div class="mini-gallery-1">
+                <figure><img src="m6.jpg" alt="España en 1898: crisis nacional y sociedad tradicional" /><figcaption>España en 1898: crisis nacional y sociedad tradicional.</figcaption></figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="bio-block">
+            <div class="bio-header"><span class="bar"></span><h3>Primera Guerra Mundial, pandemia y fragilidad social</h3></div>
+            <div class="bio-body">
+              <p>España no participó directamente en la Primera Guerra Mundial (1914–1918), pero sufrió sus consecuencias económicas y sociales. Hubo inflación, conflictos laborales y tensiones políticas internas. A esto se sumó la devastadora gripe española (1918–1920), que provocó millones de muertes.</p>
+              <p>María vivió en primera persona esta tragedia: perdió a su primer marido y a sus dos hijos en un periodo muy corto de tiempo. En aquella sociedad, la mujer viuda quedaba en una situación muy delicada. Aunque en su caso no hubo problemas económicos por su posición social, sí existía una presión moral: se esperaba que la viuda llevara una vida recogida y discreta.</p>
+              <p>Sin embargo, en vez de resignarse a un papel pasivo, María reconstruyó su vida y volvió a casarse. Esta actitud muestra ya un rasgo de independencia poco común para la época.</p>
+              <div class="mini-gallery-1">
+                <figure><img src="m7.jpg" alt="Primera Guerra Mundial, pandemia y fragilidad social" /><figcaption>Primera Guerra Mundial, pandemia y fragilidad social.</figcaption></figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="bio-block">
+            <div class="bio-header"><span class="bar"></span><h3>Dictadura de Primo de Rivera (1923–1930) y modernización técnica</h3></div>
+            <div class="bio-body">
+              <p>Durante la dictadura de Miguel Primo de Rivera, España vivió un proceso de modernización en infraestructuras: carreteras, ferrocarriles y avances técnicos. La aviación comenzó a desarrollarse con mayor fuerza y se convirtió en símbolo de progreso, valentía y futuro.</p>
+
+              <p>Los años 20 fueron una década de contrastes. Por un lado, se extendían nuevas ideas de modernidad: cine, automóviles, deportes, aviación. Por otro lado, las estructuras sociales seguían siendo muy tradicionales.</p>
+              <p>En este contexto, cuando María ingresó en el Real Aeroclub de España en 1928, su decisión fue profundamente revolucionaria. La aviación estaba ligada al ejército, a la ingeniería y al riesgo físico, ámbitos considerados exclusivamente masculinos.</p>
+              <p>Que una mujer aristócrata se pusiera al mando de un avión rompía con tres barreras al mismo tiempo:<br>
+                Barrera de género (actividad masculina).<br>
+                Barrera social (una mujer “de buena familia” no debía exponerse al peligro).<br>
+                Barrera cultural (la técnica y la mecánica no se asociaban a mujeres).
+              </p>
+              <p>Su primer vuelo en solitario y la obtención de la licencia oficial la convirtieron en símbolo de una mujer moderna, capaz de dominar la tecnología y el espacio aéreo en un momento en que muchas mujeres ni siquiera podían firmar contratos sin autorización masculina.</p>
+
+              <div class="mini-gallery-2">
+                <figure><img src="m8.jpg" alt="Dictadura de Primo de Rivera y modernización técnica" /><figcaption>Dictadura de Primo de Rivera (1923–1930) y modernización técnica.</figcaption></figure>
+                <figure><img src="m9.webp" alt="Los años 20: modernidad y contrastes" /><figcaption>Los años 20: modernidad y contrastes.</figcaption></figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="bio-block">
+            <div class="bio-header"><span class="bar"></span><h3>Segunda República (1931–1936): avances legales para la mujer</h3></div>
+            <div class="bio-body">
+              <p>La proclamación de la Segunda República supuso un cambio profundo en la historia de España. Fue una etapa de reformas sociales y políticas que intentaban modernizar el país.</p>
+              <p>Uno de los avances más importantes fue el reconocimiento del sufragio femenino en 1931, impulsado por figuras como Clara Campoamor. Por primera vez, las mujeres podían votar y participar activamente en la vida política.</p>
+              <p>En 1932 se aprobó la Ley del Divorcio, algo completamente impensable pocos años antes. María fue una de las primeras mujeres en acogerse a esta ley. Esto no solo demuestra que fue pionera en la aviación, sino también en el ejercicio de sus derechos civiles.</p>
+              <p>Durante la República, la imagen femenina comenzó a transformarse: más mujeres accedían a la universidad, al trabajo asalariado y a la vida pública. María encarnaba perfectamente esa nueva mujer republicana: independiente, activa y dueña de sus decisiones.</p>
+              <div class="mini-gallery-1">
+                <figure><img src="m10.jpeg" alt="Segunda República" /><figcaption>Segunda República (1931–1936): avances legales para la mujer.</figcaption></figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="bio-block">
+            <div class="bio-header"><span class="bar"></span><h3>Guerra Civil y dictadura franquista: retroceso en los derechos femeninos</h3></div>
+            <div class="bio-body">
+              <p>La Guerra Civil (1936–1939) dividió profundamente a la sociedad española. Tras la victoria franquista, el régimen impuso un modelo femenino tradicional basado en la subordinación al hombre. La mujer volvió a depender legalmente del marido o del padre. Se reforzó la idea de que su lugar estaba en el hogar.</p>
+              <p>El régimen franquista promovió un ideal femenino muy distinto al que representaba María: sumiso, doméstico y alejado de la técnica o la aventura. Por eso muchas pioneras quedaron invisibilizadas en la historia oficial.</p>
+              <p>María vivió gran parte de su vida bajo esta dictadura. Aunque no fue perseguida, su figura no fue destacada públicamente. El reconocimiento de su papel como primera aviadora española llegó mucho más tarde.</p>
+              <div class="mini-gallery-1">
+                <figure><img src="m11.jpg" alt="Guerra Civil y franquismo" /><figcaption>Guerra Civil y dictadura franquista: retroceso en los derechos femeninos.</figcaption></figure>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="backrow">
+          <button class="btn" data-go="home">← Volver al inicio</button>
+          <button class="btn" data-go="bio">← Anterior: Biografía</button>
+          <button class="btn primary" data-go="impacto">Siguiente: Aportación →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- APORTACIÓN -->
+    <section class="page" id="page-impacto">
+      <div class="section">
+        <h2><span class="bar"></span> Aportación histórica</h2>
+
+        <div class="bio-sections">
+          <article class="bio-block">
+            <div class="bio-header"><span class="bar"></span><h3>Importancia y valor actual de su legado</h3></div>
+            <div class="bio-body">
+              <p>La importancia de María Bernaldo de Quirós no se limita a ser “la primera mujer piloto española”. Su figura tiene un valor mucho más amplio si se analiza dentro del contexto histórico, social y cultural de la España del primer tercio del siglo XX. Su vida representa una ruptura silenciosa con los límites impuestos a las mujeres y un símbolo temprano de liberación femenina en un ámbito técnico y moderno.</p>
+              <p>Hoy su figura tiene relevancia en varios sentidos:</p>
+              <p>• Como pionera en la aviación española.<br>• Como ejemplo temprano de ruptura con los roles de género.<br>• Como símbolo de la capacidad femenina en ámbitos científicos y técnicos.<br>• Como recordatorio de que la igualdad es un proceso histórico construido paso a paso.</p>
+              <p>Su vida demuestra que el avance de las mujeres no fue lineal ni sencillo. Hubo avances (como en la Segunda República), retrocesos (durante el franquismo) y silencios prolongados. María no solo conquistó el cielo en sentido literal. También amplió el horizonte de lo que una mujer podía imaginar para sí misma en la España del siglo XX.</p>
+            </div>
+          </article>
+
+          <article class="bio-block">
+            <div class="bio-header"><span class="bar"></span><h3>Aportación histórica: pionera en la aviación española</h3></div>
+            <div class="bio-body">
+              <p>Desde el punto de vista estrictamente histórico, María ocupa un lugar central en la historia de la aviación en España. En 1928 obtuvo la licencia oficial reconocida por la Federación Aeronáutica Internacional, convirtiéndose en la primera mujer española en lograrlo. Hay que entender lo que esto significaba en su momento: La aviación era una disciplina nueva, asociada al progreso tecnológico y a la modernidad.   Estaba estrechamente vinculada al ejército y a la ingeniería.   Requería formación técnica, disciplina y valentía.   Era un espacio exclusivamente masculino.</p>
+              <p>Que una mujer lograra superar la formación técnica, realizar un vuelo en solitario y obtener una licencia oficial rompía con la creencia dominante de que las mujeres no estaban capacitadas para actividades técnicas o de riesgo. Su logro no fue simplemente simbólico. Demostró que las barreras que impedían el acceso femenino a determinados ámbitos no eran naturales, sino sociales.</p>
+              <p>En una España donde las mujeres todavía no podían votar (el sufragio femenino se aprobó en 1931), María ya estaba participando activamente en un sector de vanguardia. Además, su figura contribuye a ampliar la historia oficial de la aviación española, que tradicionalmente ha estado centrada en figuras masculinas. Incluir a María significa corregir una visión incompleta del pasado.</p>
+              <div class="mini-gallery-1">
+                <figure><img src="m12.webp" alt="Aportación histórica en la aviación" /><figcaption>Aportación histórica: contexto aeronáutico y pionerismo.</figcaption></figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="bio-block">
+            <div class="bio-header"><span class="bar"></span><h3>Aportación social: ruptura del modelo femenino tradicional</h3></div>
+            <div class="bio-body">
+              <p>La aportación social de María es incluso más profunda que la histórica. Vivió en una sociedad donde el modelo femenino dominante era claro: esposa, madre y encargada del hogar. Incluso en clases altas, la mujer debía mantener la reputación familiar, dedicarse a obras benéficas y evitar actividades consideradas impropias o arriesgadas. María rompió con ese modelo en varios niveles:</p>
+              <p><strong>Independencia personal</strong></p>
+              <p>Reconstruyó su vida tras enviudar.   Decidió formarse en una actividad técnica.   Participó en exhibiciones públicas.   Se acogió a la Ley del Divorcio en 1932.</p>
+              <p>Estas decisiones muestran una autonomía poco habitual para la época. No se limitó a cumplir el papel que la sociedad esperaba de ella, sino que tomó decisiones activas sobre su propio destino.</p>
+              <p><strong>Referente femenino alternativo</strong></p>
+              <p>En una sociedad donde casi no existían referentes femeninos en profesiones técnicas, María ofreció una nueva imagen de mujer: Capaz de manejar tecnología.   Presente en espacios públicos.   Asociada al riesgo y al progreso.   Independiente legal y personalmente.</p>
+              <p>Aunque no encabezó un movimiento feminista organizado, su ejemplo tuvo un valor simbólico muy potente. A veces el cambio social no comienza con discursos, sino con acciones concretas que demuestran que algo es posible.</p>
+              <div class="mini-gallery-2">
+                <figure><img src="m13.webp" alt="Trabajo femenino" /><figcaption>Aportación social: mujeres en el trabajo.</figcaption></figure>
+                <figure><img src="m14.jpg" alt="Roles y sociedad" /><figcaption>Aportación social: roles y realidad social.</figcaption></figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="bio-block">
+            <div class="bio-header"><span class="bar"></span><h3>Aportación cultural: símbolo de modernidad, invisibilización y recuperación</h3></div>
+            <div class="bio-body">
+              <p>Culturalmente, la aviación en los años 20 era mucho más que un medio de transporte. Representaba el futuro, la velocidad, la superación de límites físicos y el dominio del espacio. Volar era conquistar el cielo, algo que durante siglos había sido un sueño humano. Que una mujer participara en ese proceso tenía una enorme carga simbólica.</p>
+              <p>En el imaginario cultural de la época: El hombre era asociado con la técnica, la fuerza y la aventura.   La mujer era asociada con la delicadeza, la dependencia y el ámbito doméstico.   María alteró ese imaginario. Su imagen pilotando un avión cuestionaba la idea de fragilidad femenina. Mostraba que la mujer podía dominar máquinas complejas y enfrentarse al riesgo con la misma capacidad que un hombre. Además, su figura conecta con el concepto de la “mujer moderna” de los años 20: independiente, visible en el espacio público, participante en la vida social y cultural. En ese sentido, fue una representación española de un fenómeno que también se estaba produciendo en otros países.</p>
+              <p>Otro aspecto fundamental de su aportación cultural es lo que ocurrió después: su figura fue durante décadas poco reconocida. Tras la Guerra Civil y durante el franquismo, el modelo femenino promovido por el régimen era totalmente opuesto al que ella representaba. La mujer debía ser sumisa, doméstica y subordinada. En ese contexto, las mujeres pioneras en ámbitos técnicos quedaron relegadas al olvido. No encajaban en el relato oficial. Por eso, recuperar hoy la figura de María Bernaldo de Quirós tiene un valor histórico y cultural añadido: supone rescatar referentes femeninos invisibilizados y reconstruir una historia más completa e inclusiva.</p>
+              <div class="mini-gallery-1">
+                <figure><img src="m15.jpg" alt="Aportación cultural" /><figcaption>Aportación cultural: modernidad, memoria y recuperación del legado.</figcaption></figure>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="backrow">
+          <button class="btn" data-go="home">← Volver al inicio</button>
+          <button class="btn" data-go="contexto">← Anterior: Contexto</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ========= Router =========
+    const pages = {
+      home: document.getElementById('page-home'),
+      bio: document.getElementById('page-bio'),
+      contexto: document.getElementById('page-contexto'),
+      impacto: document.getElementById('page-impacto'),
+    };
+
+    function showPage(key){
+      Object.values(pages).forEach(p => p.classList.remove('active'));
+      pages[key].classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (key !== 'home') stopGame();
+    }
+    document.querySelectorAll('[data-go]').forEach(el => {
+      el.addEventListener('click', () => showPage(el.dataset.go));
+    });
+
+    // ========= Mini-juego =========
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
+
+    const hpFill = document.getElementById('hpFill');
+    const scoreTxt = document.getElementById('scoreTxt');
+    const bestTxt = document.getElementById('bestTxt');
+    const btnStart = document.getElementById('btnStart');
+    const btnRestart = document.getElementById('btnRestart');
+
+    let running = false;
+    let rafId = null;
+
+    const BEST_KEY = "maria_bernaldo_bestscore_v3";
+    let best = Number(localStorage.getItem(BEST_KEY) || 0);
+
+    const planeImg = new Image();
+    planeImg.src = "avion_sin_fondo.png";
+
+    const state = {
+      t: 0,
+      score: 0,
+      hp: 100,
+      invuln: 0,
+      speed: 6.5,          // base (sube con score)
+      spawnTimer: 0,
+      obstacles: [],
+      keys: { up:false, down:false, boost:false }
+    };
+
+    const plane = { x: 170, y: canvas.height/2, vy: 0, r: 18 };
+
+    function updateHUD(){
+      hpFill.style.width = Math.max(0, state.hp) + "%";
+      scoreTxt.textContent = "Puntos: " + Math.floor(state.score);
+      bestTxt.textContent = "Récord: " + Math.floor(best);
+    }
+
+    function resetGame(){
+      state.t = 0;
+      state.score = 0;
+      state.hp = 100;
+      state.invuln = 0;
+      state.speed = 6.5;
+      state.spawnTimer = 0;
+      state.obstacles = [];
+      plane.y = canvas.height/2;
+      plane.vy = 0;
+      updateHUD();
+      draw();
+    }
+
+    function startGame(){
+      if (running) return;
+      running = true;
+      lastTs = 0;
+      loop();
+    }
+
+    function stopGame(){
+      running = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+
+    // PC teclado
+    window.addEventListener('keydown', (e) => {
+      const k = e.key.toLowerCase();
+      if (k === 'w' || e.key === 'ArrowUp') state.keys.up = true;
+      if (k === 's' || e.key === 'ArrowDown') state.keys.down = true;
+    });
+    window.addEventListener('keyup', (e) => {
+      const k = e.key.toLowerCase();
+      if (k === 'w' || e.key === 'ArrowUp') state.keys.up = false;
+      if (k === 's' || e.key === 'ArrowDown') state.keys.down = false;
+    });
+
+    // Móvil: mantener pulsado para subir
+    canvas.addEventListener('pointerdown', (e) => {
+      state.keys.up = true;
+      state.keys.down = false;
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointerup', (e) => {
+      state.keys.up = false;
+      canvas.releasePointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointercancel', () => {
+      state.keys.up = false;
+    });
+
+    function spawnObstacle(){
+      const h = 26 + Math.random()*90;
+      const y = 18 + Math.random()*(canvas.height - 36 - h);
+      const w = 18 + Math.random()*26;
+
+      // Obstáculos se aceleran MÁS con el tiempo
+      const difficultyBoost = Math.min(9.0, state.score / 170); // más agresivo
+      const base = state.speed + difficultyBoost;
+
+      state.obstacles.push({
+        x: canvas.width + 40,
+        y, w, h,
+        vx: base + Math.random()*2.8,
+        hit:false
+      });
+    }
+
+    function circleRectCollide(cx,cy,r, rx,ry,rw,rh){
+      const nx = Math.max(rx, Math.min(cx, rx+rw));
+      const ny = Math.max(ry, Math.min(cy, ry+rh));
+      const dx = cx - nx;
+      const dy = cy - ny;
+      return (dx*dx + dy*dy) <= r*r;
+    }
+
+    function update(dt){
+      state.t += dt;
+
+      // puntos algo más rápido
+      state.score += dt * 18;
+
+      // velocidad global sube más rápido
+      state.speed = 6.5 + Math.min(10.5, state.score/160);
+
+      // ===== AVIÓN MÁS RÁPIDO =====
+      const lift = (state.keys.up ? -1 : 0) + (state.keys.down ? 1 : 0);
+
+      // más aceleración y más control
+      const accel = 2200 * lift;  // antes ~1200
+      plane.vy += accel * dt;
+
+      // gravedad un poco más fuerte para que sea retador
+      plane.vy += 820 * dt;       // antes ~640
+
+      // menos fricción: responde más "rápido"
+      plane.vy *= 0.992;          // antes 0.985
+
+      plane.y += plane.vy * dt;
+
+      // bounds
+      if (plane.y < 28){ plane.y = 28; plane.vy = 0; }
+      if (plane.y > canvas.height-28){ plane.y = canvas.height-28; plane.vy = 0; }
+
+      // spawn obstacles (más frecuente)
+      state.spawnTimer -= dt;
+      const spawnRate = Math.max(0.32, 0.90 - state.score/700);
+      if (state.spawnTimer <= 0){
+        spawnObstacle();
+        state.spawnTimer = spawnRate;
+      }
+
+      // mover obstáculos
+      for (const o of state.obstacles) o.x -= o.vx;
+      state.obstacles = state.obstacles.filter(o => o.x + o.w > -80);
+
+      // colisión
+      if (state.invuln > 0) state.invuln -= dt;
+
+      for (const o of state.obstacles){
+        if (circleRectCollide(plane.x, plane.y, plane.r, o.x, o.y, o.w, o.h)){
+          if (state.invuln <= 0){
+            state.hp -= 14;
+            state.invuln = 0.55;
+            o.hit = true;
+          }
+        }
+      }
+
+      if (state.hp <= 0){
+        state.hp = 0;
+        endGame();
+      }
+
+      updateHUD();
+    }
+
+    function endGame(){
+      stopGame();
+      const s = Math.floor(state.score);
+      if (s > best){
+        best = s;
+        localStorage.setItem(BEST_KEY, String(best));
+      }
+      updateHUD();
+      draw(true);
+    }
+
+    function draw(gameOver=false){
+      ctx.clearRect(0,0,canvas.width, canvas.height);
+
+      // neon grid
+      ctx.save();
+      ctx.globalAlpha = 0.18;
+      ctx.strokeStyle = "rgba(177,0,255,.55)";
+      for (let x=0; x<canvas.width; x+=48){
+        ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,canvas.height); ctx.stroke();
+      }
+      for (let y=0; y<canvas.height; y+=48){
+        ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(canvas.width,y); ctx.stroke();
+      }
+      ctx.restore();
+
+      // obstáculos
+      for (const o of state.obstacles){
+        ctx.save();
+        ctx.fillStyle = o.hit ? "rgba(255,80,120,.55)" : "rgba(177,0,255,.45)";
+        ctx.shadowColor = o.hit ? "rgba(255,80,120,.75)" : "rgba(177,0,255,.75)";
+        ctx.shadowBlur = o.hit ? 18 : 22;
+        ctx.fillRect(o.x, o.y, o.w, o.h);
+        ctx.restore();
+      }
+
+      // avión
+      const pw = 120, ph = 60; // un pelín más grande
+      const px = plane.x - pw/2;
+      const py = plane.y - ph/2;
+
+      ctx.save();
+      if (state.invuln > 0){
+        ctx.globalAlpha = (Math.sin(state.t*30)*0.25 + 0.75);
+      }
+      ctx.shadowColor = "rgba(177,0,255,.75)";
+      ctx.shadowBlur = 18;
+      if (planeImg.complete && planeImg.naturalWidth > 0){
+        ctx.drawImage(planeImg, px, py, pw, ph);
+      } else {
+        ctx.fillStyle = "rgba(177,0,255,.8)";
+        ctx.fillRect(px, py, pw, ph);
+      }
+      ctx.restore();
+
+      // texto
+      ctx.save();
+      ctx.fillStyle = "rgba(245,247,255,.88)";
+      ctx.font = "700 16px ui-sans-serif, system-ui";
+      ctx.fillText("Puntos: " + Math.floor(state.score), 16, 26);
+      ctx.font = "600 13px ui-sans-serif, system-ui";
+      ctx.fillStyle = "rgba(245,247,255,.70)";
+      ctx.fillText("Récord: " + Math.floor(best), 16, 46);
+      ctx.restore();
+
+      if (!running && (state.score === 0) && !gameOver){
+        ctx.save();
+        ctx.fillStyle = "rgba(245,247,255,.86)";
+        ctx.font = "800 22px ui-sans-serif, system-ui";
+        ctx.fillText("Pulsa “Jugar” para empezar", canvas.width/2 - 150, canvas.height/2 - 10);
+        ctx.font = "600 14px ui-sans-serif, system-ui";
+        ctx.fillStyle = "rgba(245,247,255,.72)";
+        ctx.fillText("En móvil: mantén pulsado para subir", canvas.width/2 - 155, canvas.height/2 + 18);
+        ctx.restore();
+      }
+
+      if (gameOver){
+        ctx.save();
+        ctx.fillStyle = "rgba(6,10,22,.62)";
+        ctx.fillRect(0,0,canvas.width, canvas.height);
+
+        ctx.fillStyle = "rgba(245,247,255,.94)";
+        ctx.font = "900 34px ui-sans-serif, system-ui";
+        ctx.fillText("FIN DEL VUELO", canvas.width/2 - 125, canvas.height/2 - 20);
+
+        ctx.font = "700 16px ui-sans-serif, system-ui";
+        ctx.fillStyle = "rgba(245,247,255,.82)";
+        ctx.fillText("Puntos: " + Math.floor(state.score) + " · Récord: " + Math.floor(best), canvas.width/2 - 150, canvas.height/2 + 12);
+
+        ctx.font = "600 13px ui-sans-serif, system-ui";
+        ctx.fillStyle = "rgba(245,247,255,.68)";
+        ctx.fillText("Pulsa “Reiniciar” para intentarlo de nuevo", canvas.width/2 - 155, canvas.height/2 + 38);
+        ctx.restore();
+      }
+    }
+
+    let lastTs = 0;
+    function loop(ts=0){
+      if (!running) return;
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.033, (ts - lastTs)/1000);
+      lastTs = ts;
+
+      update(dt);
+      draw();
+      rafId = requestAnimationFrame(loop);
+    }
+
+    btnStart.addEventListener('click', () => {
+      resetGame();
+      startGame();
+    });
+    btnRestart.addEventListener('click', () => {
+      resetGame();
+      startGame();
+    });
+
+    updateHUD();
+    resetGame();
+
+    // ========= QUIZ (50+ preguntas, 10 al azar) =========
+    const qText = document.getElementById('qText');
+    const qOptions = document.getElementById('qOptions');
+    const qNext = document.getElementById('qNext');
+    const qRestart = document.getElementById('qRestart');
+    const qProgress = document.getElementById('qProgress');
+    const qScore = document.getElementById('qScore');
+    const qFinal = document.getElementById('qFinal');
+
+    const BANK = [
+      { q:"¿En qué año nació María Bernaldo de Quirós?", a:["1898","1901","1888","1910"], correct:0 },
+      { q:"¿Dónde nació María Bernaldo de Quirós?", a:["Madrid","Barcelona","Sevilla","Oviedo"], correct:0 },
+      { q:"¿Qué título ostentaba su padre Rafael Bernaldo de Quirós y Mier?", a:["Marqués de los Altares","Conde de Argüelles","Duque de Alba","Barón de Getafe"], correct:0 },
+      { q:"¿Qué evento histórico de 1898 afectó a España?", a:["El “Desastre del 98”","La entrada en la I Guerra Mundial","La proclamación de la II República","La Revolución de 1868"], correct:0 },
+      { q:"Según la biografía, ¿qué tipo de educación recibió María?", a:["Cuidada, con formación cultural e idiomas","Exclusivamente militar","Solo formación agrícola","Ninguna educación formal"], correct:0 },
+      { q:"¿Con quién se casó en 1917?", a:["Ramón Bernaldo de Quirós y Argüelles","José Rodríguez Díaz de Lecea","Miguel Primo de Rivera","Clara Campoamor"], correct:0 },
+      { q:"¿Qué tragedia familiar sufrió respecto a sus hijos?", a:["Murieron siendo muy pequeños","Se exiliaron","Fueron pilotos","No tuvo hijos"], correct:0 },
+      { q:"¿Qué pandemia se menciona (1918–1920)?", a:["Gripe española","COVID-19","Peste negra","Gripe aviar"], correct:0 },
+      { q:"¿Con quién se casó en 1922?", a:["José Manuel Sánchez-Arjona y Velasco","Rafael Bernaldo de Quirós y Mier","Ramón Bernaldo de Quirós y Argüelles","Alfonso XIII"], correct:0 },
+      { q:"¿En qué lugar comenzó su formación como piloto?", a:["Real Aeroclub de España (Getafe)","Universidad de Salamanca","Base Naval de Cádiz","Talleres de CAMPSA"], correct:0 },
+      { q:"¿Quién fue su instructor (según el texto)?", a:["José Rodríguez Díaz de Lecea","Amelia Earhart","Juan de la Cierva","Miguel de Unamuno"], correct:0 },
+      { q:"¿Qué avión se menciona en su primer vuelo en solitario?", a:["De Havilland DH.60 Moth","Boeing 747","Airbus A320","Spitfire"], correct:0 },
+      { q:"¿Qué fecha se da para su primer vuelo en solitario?", a:["7 de septiembre de 1928","24 de noviembre de 1928","14 de abril de 1931","18 de julio de 1936"], correct:0 },
+      { q:"¿Qué fecha se da para su licencia oficial?", a:["24 de noviembre de 1928","7 de septiembre de 1928","1 de enero de 1920","12 de octubre de 1934"], correct:0 },
+      { q:"¿Qué dictadura se menciona como contexto en los años 20?", a:["Primo de Rivera (1923–1930)","Franco (1939–1975)","Napoleón","Fernando VII"], correct:0 },
+      { q:"¿Qué avance legal importante se menciona en 1931?", a:["Sufragio femenino","Prohibición del voto masculino","Fin de las universidades","Abolición de la prensa"], correct:0 },
+      { q:"¿Qué ley se aprobó en 1932 (según el texto)?", a:["Ley del Divorcio","Ley de Prensa","Ley de Colonias","Ley de Servicio Militar Femenino"], correct:0 },
+      { q:"¿En qué año falleció María?", a:["1983","1975","1936","1928"], correct:0 },
+
+      { q:"¿En qué año se aprobó el sufragio femenino según el texto?", a:["1928","1931","1936","1917"], correct:1 },
+      { q:"¿Dónde estaba el Real Aeroclub de España mencionado?", a:["Cuatro Vientos","Getafe","Barajas","Sevilla"], correct:1 },
+      { q:"¿Qué avión pilotó en su primer vuelo en solitario según el texto?", a:["Fokker","De Havilland DH.60 Moth","Bleriot XI","Junkers"], correct:1 },
+      { q:"¿Qué pandemia aparece citada entre 1918 y 1920?", a:["Gripe aviar","Gripe española","Cólera","Viruela"], correct:1 },
+
+      { q:"¿Qué se menciona como rasgo cultural de los años 20?", a:["Redes sociales","Cine","Teletrabajo","Streaming"], correct:1 },
+      { q:"¿Qué se reforzó tras la victoria franquista?", a:["La igualdad legal inmediata","La subordinación al hombre","El acceso femenino a la aviación militar","La licencia marital abolida"], correct:1 },
+      { q:"¿Qué se esperaba moralmente de una viuda según el texto?", a:["Vida recogida y discreta","Vida pública en política","Entrar al ejército","Ser profesora universitaria obligatoriamente"], correct:0 },
+      { q:"¿Qué simbolizaba culturalmente la aviación en los años 20?", a:["Futuro, velocidad y progreso","Vida rural y tradición","Religión y obediencia","Aislamiento social"], correct:0 },
+      { q:"¿Qué triple barrera menciona el texto que rompía pilotar?", a:["Económica, musical, literaria","Género, social, cultural","Militar, religiosa, colonial","Lingüística, urbana, rural"], correct:1 },
+      { q:"¿Qué se menciona sobre contratos en esa época para mujeres?", a:["A veces necesitaban autorización masculina","Siempre podían firmar libremente","Solo firmaban en 1808","No existían contratos"], correct:0 },
+      { q:"¿Qué conflicto divide profundamente a la sociedad española (1936–1939)?", a:["Guerra de Cuba","Guerra Civil","I Guerra Mundial","Guerra Carlista"], correct:1 },
+      { q:"¿Qué régimen impone un modelo femenino tradicional tras la guerra?", a:["Primo de Rivera","Franquismo","II República","Ilustración"], correct:1 },
+      { q:"¿En qué ciudad falleció María?", a:["Madrid","Ciudad Rodrigo","Gijón","Valencia"], correct:0 },
+      { q:"¿Qué describe el texto sobre la educación de mujeres de clase alta?", a:["Orientada al matrimonio","Obligatoriamente técnica","Solo educación militar","Solo educación rural"], correct:0 },
+      { q:"¿Qué relación tenía su primer matrimonio según el texto?", a:["Era con su primo","Era con un piloto inglés","Era con un profesor","Era con un ingeniero alemán"], correct:0 },
+      { q:"¿Qué se afirma sobre el cambio social?", a:["A veces empieza con acciones concretas","Siempre empieza con discursos oficiales","Solo empieza con guerras","Nunca ocurre"], correct:0 },
+      { q:"¿En qué año nace María (según el texto)?", a:["1931","1898","1923","1905"], correct:1 },
+      { q:"¿En qué año se casó por segunda vez (según el texto)?", a:["1928","1922","1932","1914"], correct:1 },
+      { q:"¿Qué se dice del ideal femenino tradicional?", a:["Obediente, religiosa y discreta","Militar y aventurera","Técnica y mecánica","Política y parlamentaria"], correct:0 },
+      { q:"¿Qué se menciona sobre la aviación ligada a ámbitos masculinos?", a:["Ejército, ingeniería y riesgo físico","Cocina, costura y hogar","Teatro y danza","Religión y conventos"], correct:0 },
+      { q:"¿Qué representa “conquistar el cielo” en el texto cultural?", a:["Superar límites físicos y dominar el espacio","Volver al pasado rural","Evitar la modernidad","Negar el progreso"], correct:0 },
+    ];
+
+    function shuffle(arr){
+      const a = arr.slice();
+      for (let i=a.length-1; i>0; i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function shuffleOptions(q){
+      const idx = [0,1,2,3];
+      const perm = shuffle(idx);
+      const newA = perm.map(i => q.a[i]);
+      const newCorrect = perm.indexOf(q.correct);
+      return { q: q.q, a: newA, correct: newCorrect };
+    }
+
+    let quiz = { items:[], i:0, correct:0, answered:false };
+
+    function buildQuiz(){
+      const picked = shuffle(BANK).slice(0,10).map(shuffleOptions);
+      quiz.items = picked;
+      quiz.i = 0;
+      quiz.correct = 0;
+      quiz.answered = false;
+      renderQuestion();
+      setFinal();
+    }
+
+    function setFinal(){
+      const total = quiz.items.length || 10;
+      const score = quiz.correct;
+      const pct = Math.round((score/total)*100);
+      qFinal.innerHTML = `
+        <div><strong>Nota:</strong> ${score} / ${total}</div>
+        <div style="margin-top:6px; color: rgba(245,247,255,.78); font-size:12px;">Porcentaje: ${isNaN(pct)?'—':pct}%</div>
+      `;
+    }
+
+    function renderQuestion(){
+      const total = quiz.items.length;
+      const cur = quiz.items[quiz.i];
+      quiz.answered = false;
+      qNext.disabled = true;
+
+      qProgress.textContent = `Pregunta ${quiz.i+1}/${total}`;
+      qScore.textContent = `Aciertos: ${quiz.correct}`;
+      qText.textContent = cur.q;
+
+      qOptions.innerHTML = "";
+      cur.a.forEach((optText, idx) => {
+        const b = document.createElement("button");
+        b.className = "opt";
+        b.type = "button";
+        b.textContent = optText;
+        b.addEventListener("click", () => choose(idx));
+        qOptions.appendChild(b);
+      });
+    }
+
+    function choose(idx){
+      if (quiz.answered) return;
+      quiz.answered = true;
+
+      const cur = quiz.items[quiz.i];
+      const buttons = [...qOptions.querySelectorAll(".opt")];
+      buttons.forEach(b => b.disabled = true);
+
+      if (idx === cur.correct){
+        quiz.correct += 1;
+        buttons[idx].classList.add("correct");
+      } else {
+        buttons[idx].classList.add("wrong");
+        buttons[cur.correct].classList.add("correct");
+      }
+
+      qScore.textContent = `Aciertos: ${quiz.correct}`;
+      qNext.disabled = false;
+      qNext.textContent = (quiz.i === quiz.items.length - 1) ? "Ver nota" : "Siguiente";
+    }
+
+    qNext.addEventListener("click", () => {
+      if (!quiz.answered) return;
+      if (quiz.i < quiz.items.length - 1){
+        quiz.i += 1;
+        renderQuestion();
+      } else {
+        setFinal();
+        qNext.disabled = true;
+      }
+    });
+
+    qRestart.addEventListener("click", () => {
+      buildQuiz();
+      qNext.disabled = true;
+      qNext.textContent = "Siguiente";
+    });
+
+    buildQuiz();
+  </script>
+</body>
+</html>
